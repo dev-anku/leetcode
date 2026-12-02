@@ -5,22 +5,15 @@ using namespace std;
 class Solution {
 public:
   int maxProfit(vector<int> &prices) {
-    int max = 0;
-    int l = 0, r = 1;
+    int minPrice = prices[0];
+    int maxProfit = 0;
 
-    while (r != prices.size()) {
-      if (prices[r] > prices[l]) {
-        int profit = prices[r] - prices[l];
-        if (profit > max) {
-          max = profit;
-        }
-      } else {
-        l = r;
-      }
-      r++;
+    for (int i = 1; i < prices.size(); i++) {
+      maxProfit = max(maxProfit, prices[i] - minPrice);
+      minPrice = min(minPrice, prices[i]);
     }
 
-    return max;
+    return maxProfit;
   }
 };
 
