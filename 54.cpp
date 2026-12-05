@@ -21,13 +21,17 @@ public:
         res.push_back(matrix[i][right]);
       right--;
 
-      for (int j = right; j >= left; j--)
-        res.push_back(matrix[bottom][j]);
-      bottom--;
+      if (top <= bottom) {
+        for (int j = right; j >= left; j--)
+          res.push_back(matrix[bottom][j]);
+        bottom--;
+      }
 
-      for (int i = bottom; i >= top; i--)
-        res.push_back(matrix[i][left]);
-      left++;
+      if (left <= right) {
+        for (int i = bottom; i >= top; i--)
+          res.push_back(matrix[i][left]);
+        left++;
+      }
     }
     return res;
   }
