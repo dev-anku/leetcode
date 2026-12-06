@@ -9,8 +9,9 @@ public:
     for (int ri = 0; ri < (int)s.size(); ri++) {
       char curr = s[ri];
 
-      if (wi > 0 &&
-          (abs(s[wi - 1] - curr) == 1 || abs(s[wi - 1] - curr) == 25)) {
+      int diff = wi > 0 ? abs(s[wi - 1] - curr) : 0;
+
+      if (wi > 0 && (diff == 1 || diff == 25)) {
         wi--;
       } else {
         s[wi] = curr;
