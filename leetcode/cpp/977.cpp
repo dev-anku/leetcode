@@ -1,36 +1,23 @@
-#include <algorithm>
 #include <bits/stdc++.h>
-#include <vector>
 using namespace std;
 
-class Solution { // O(n)
-public:
-  vector<int> sortedSquares(vector<int> &nums) {
-    vector<int> ans;
-    int lp = 0;
-    int rp = nums.size() - 1;
+class Solution {
+  public:
+    vector<int> sortedSquares(vector<int> &nums) {
+        int n = nums.size();
+        vector<int> ans(n);
+        int l = 0, r = n - 1;
 
-    while (lp <= rp) {
-      if (nums[lp] * nums[lp] > nums[rp] * nums[rp]) {
-        ans.push_back(nums[lp] * nums[lp]);
-        lp++;
-      } else {
-        ans.push_back(nums[rp] * nums[rp]);
-        rp--;
-      }
-    }
-    reverse(ans.begin(), ans.end());
-    return ans;
-  }
-};
+        for (int i = n - 1; i >= 0; i--) {
+            if (abs(nums[l]) >= abs(nums[r])) {
+                ans[i] = nums[l] * nums[l];
+                l++;
+            } else {
+                ans[i] = nums[r] * nums[r];
+                r--;
+            }
+        }
 
-class MySolution {
-public:
-  vector<int> sortedSquares(vector<int> &nums) {
-    for (int i = 0; i < nums.size(); i++) {
-      nums[i] = nums[i] * nums[i];
+        return ans;
     }
-    sort(nums.begin(), nums.end());
-    return nums;
-  }
 };
